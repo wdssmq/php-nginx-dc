@@ -106,9 +106,8 @@ sudo docker exec \
     -e DEPLOY_DOCKER_CONTAINER_RELOAD_CMD="nginx -s reload" \
     acme.sh --deploy -d site1.com --deploy-hook docker
 
-# 证书续期：上述操作的参数会记录在 ./data-nginx/acme.sh 内，可直接执行下方命令续期
+# acme.sh daemon 会定时自动续期；如需手动触发，可执行：
 sudo docker exec -it acme.sh --cron
-# ↑ 定时执行配置 crontab -e —— `0 0 * * * docker exec -it acme.sh --cron`
 
 
 ```
