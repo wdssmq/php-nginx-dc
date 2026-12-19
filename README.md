@@ -98,7 +98,7 @@ sudo docker exec \
 
 # 部署证书到实际路径，替换 site1.com 为实际域名后执行
 sudo docker exec \
-    -e DEPLOY_DOCKER_CONTAINER_LABEL=for_deploy_ssl \
+    -e DEPLOY_DOCKER_CONTAINER_LABEL=for_deploy_ssl=true \
     -e DEPLOY_DOCKER_CONTAINER_KEY_FILE=/opt/docker/etc/nginx/ssl/site1.com/key.pem \
     -e DEPLOY_DOCKER_CONTAINER_CERT_FILE="/opt/docker/etc/nginx/ssl/site1.com/cert.pem" \
     -e DEPLOY_DOCKER_CONTAINER_CA_FILE="/opt/docker/etc/nginx/ssl/site1.com/ca.pem" \
