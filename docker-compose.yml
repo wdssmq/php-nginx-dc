@@ -1,10 +1,10 @@
 version: '3'
 services:
 
-    # PHP 8.2 + Nginx
+    # PHP 8.4 + Nginx
     www_app:
         container_name: www_app
-        image: webdevops/php-nginx:8.2-alpine
+        image: webdevops/php-nginx:8.4-alpine
         restart: unless-stopped
         ports:
             - "80:80"
