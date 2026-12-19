@@ -85,10 +85,12 @@ sudo docker exec -it acme.sh --set-default-ca --server letsencrypt
 sudo docker exec -it acme.sh -issue -d site1.com --webroot /app/site1
 
 # 申请证书 - 方式二 - DNS 验证 - 支持泛域名
+# 使用对应区域具备 Zone:Read 和 DNS:Edit 权限的 API Token：
 # https://dash.cloudflare.com/profile/api-tokens
+# CF_Zone_ID 可选，用于指定 Cloudflare 区域 ID
 sudo docker exec \
-    -e CF_Key="CF_KeyCF_KeyCF_KeyCF_KeyCF_Key" \
-    -e CF_Email="mail@example.com" \
+    -e CF_Token="替换为 Cloudflare API Token" \
+    -e CF_Zone_ID="替换为 Cloudflare Zone ID" \
     acme.sh --issue -d site1.com -d *.site1.com --dns dns_cf
 
 # ↑ 两个 -d 参数，一个是主域名，一个是泛域名
