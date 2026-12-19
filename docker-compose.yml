@@ -21,7 +21,7 @@ services:
     # Run acme.sh as a docker daemon
     acme.sh:
         container_name: acme.sh
-        image: neilpang/acme.sh
+        image: ghcr.io/acmesh-official/acme.sh
         restart: unless-stopped
         command: daemon
         volumes:
